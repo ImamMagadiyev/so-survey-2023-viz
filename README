@@ -1,0 +1,16 @@
+# Visualisation de l'enquête Stack Overflow 2023
+
+Projet de la ressource R5.C04 (BUT3 Informatique, parcours AGED, IUT Paul Sabatier).
+
+Le site affiche des graphiques réalisés avec Chart.js à partir des réponses européennes et nord-américaines de l'enquête Stack Overflow 2023, avec un focus sur les revenus moyens et les technologies les plus utilisées.
+
+## Lancer le projet
+
+1. Cloner le dépôt
+2. Placer les fichiers `survey_results_WE.json` et `survey_results_NA.json` dans le dossier `data/` (ils ne sont pas versionnés)
+3. Ouvrir `index.html` avec Live Server dans VS Code
+
+## Auteurs
+
+- Imam Magadiyev
+- Kenny Hilaire
