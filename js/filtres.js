@@ -48,3 +48,17 @@ function remplirSelect(idSelect, valeurs) {
     $("#" + idSelect).append('<option value="' + valeurs[i] + '">' + valeurs[i] + '</option>');
   }
 }
+
+// Remplit la liste des pays avec les pays du continent choisi
+// idContinent et idPays sont les id des deux listes déroulantes du graphique
+function remplirPaysDuContinent(idContinent, idPays) {
+  let continent = $("#" + idContinent).val();
+  remplirSelect(idPays, getValeurs(donnees[continent], "Country"));
+}
+
+// Renvoie les personnes du continent et du pays choisis dans les deux listes déroulantes
+function getLignesChoisies(idContinent, idPays) {
+  let continent = $("#" + idContinent).val();
+  let pays = $("#" + idPays).val();
+  return filtrer(donnees[continent], "Country", pays);
+}

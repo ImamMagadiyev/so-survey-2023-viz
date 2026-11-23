@@ -38,6 +38,11 @@ h2 {
     margin-bottom: 24px;
 }
 
+.filtre {
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
 label {
     font-weight: 600;
     font-size: 15px;
@@ -69,4 +74,9 @@ select:focus {
 .zone-graphique {
     position: relative;
     height: 400px;
+}
+
+/* Les graphiques avec beaucoup de barres couchées ont besoin de plus de hauteur */
+.zone-haute {
+    height: 650px;
 }

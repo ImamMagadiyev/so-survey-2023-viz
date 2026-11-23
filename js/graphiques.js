@@ -1,7 +1,12 @@
 // Crée un graphique Chart.js vide dans le <canvas> qui a l'id idCanvas
 // Renvoie le graphique pour pouvoir le mettre à jour plus tard
-function creerGraphique(idCanvas, type, titre) {
+function creerGraphique(idCanvas, type, titre, couche) {
   let canvas = document.getElementById(idCanvas);
+
+  let axe = "x";
+  if (couche == true) {
+    axe = "y";
+  }
 
   let graphique = new Chart(canvas, {
     type: type,
@@ -18,7 +23,8 @@ function creerGraphique(idCanvas, type, titre) {
       ]
     },
     options: {
-      maintainAspectRatio: false
+      maintainAspectRatio: false,
+      indexAxis: axe
     }
   });
 
@@ -36,9 +42,6 @@ function ajouterTitresAxes(graphique, titreX, titreY) {
   graphique.options.scales.y.title.display = true;
   graphique.options.scales.y.title.text = titreY;
 
-  // On décale les textes de l'axe horizontal de 11 pixels vers la droite
-  graphique.options.scales.x.ticks.labelOffset = 11;
-
   // L'axe vertical commence à 0 pour montrer les proportions
   graphique.options.scales.y.beginAtZero = true;
 
@@ -52,5 +55,14 @@ function ajouterTitresAxes(graphique, titreX, titreY) {
 function majGraphique(graphique, labels, valeurs) {
   graphique.data.labels = labels;
   graphique.data.datasets[0].data = valeurs;
+  graphique.update();
+}
+
+// Ajoute le signe € apres chaque nombre de l'axe vertical
+function afficherEurosAxeY(graphique) {
+  graphique.options.scales.y.ticks.callback = function (valeur) {
+    return valeur + " €";
+  };
+
   graphique.update();
 }

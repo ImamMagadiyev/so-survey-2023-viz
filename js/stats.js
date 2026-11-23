@@ -37,7 +37,16 @@ function calculerMoyennes(lignes, critere) {
     valeurs.push(Math.round(sommes[labels[i]] / nombres[labels[i]]));
   }
 
-  return { labels: labels, valeurs: valeurs };
+  let effectifs = [];
+  for (let i = 0; i < labels.length; i++) {
+    effectifs.push(nombres[labels[i]]);
+  }
+
+  return  {
+    labels: labels,
+    valeurs: valeurs,
+    effectifs: effectifs
+  };
 }
 
 // Remet les labels et leurs valeurs dans l'ordre du tableau "ordre"
@@ -55,4 +64,63 @@ function trierSelonOrdre(resultat, ordre) {
   }
 
   return { labels: labels, valeurs: valeurs };
+}
+
+// Enleve les groupes qui ont moins de réponses que le minimum
+function enleverPetitsGroupes(resultat, minimum) {
+  let labels = [];
+  let valeurs = [];
+  let effectifs = [];
+
+  for (let i = 0; i < resultat.labels.length; i++) {
+    if (resultat.effectifs[i] >= minimum) {
+      labels.push(resultat.labels[i]);
+      valeurs.push(resultat.valeurs[i]);
+      effectifs.push(resultat.effectifs[i]);
+    }
+  }
+
+  return {
+    labels: labels,
+    valeurs: valeurs,
+    effectifs: effectifs
+  };
+}
+
+// Range les labels et leur valeurs de plus grand au plus petit
+// A chaque tour on cherche la plus grande valeur qui reste et on la met a sa place
+function trierParValeur(resultat) {
+  let labels = [];
+  let valeurs = [];
+
+  // on fait une copie pour ne pas modifier les tableaux de depart
+  for (let i = 0; i < resultat.labels.length; i++) {
+    labels.push(resultat.labels[i]);
+    valeurs.push(resultat.valeurs[i]);
+  }
+
+  for (let i = 0; i < valeurs.length; i++) {
+    let indiceMax = i;
+
+    for (let j = i + 1; j < valeurs.length; j++) {
+      if (valeurs[j] > valeurs[indiceMax]) {
+        indiceMax = j;
+      }
+    }
+
+    // on echange la valeur a la place i avec la plus grande trouvee
+    let valeurTemp = valeurs[i];
+    valeurs[i] = valeurs[indiceMax];
+    valeurs[indiceMax] = valeurTemp;
+
+    // Et on echange les labels de la meme facon pour qu'ils restent ensemble
+    let labelTemp = labels[i];
+    labels[i] = labels[indiceMax];
+    labels[indiceMax] = labelTemp;
+  }
+
+  return {
+    labels: labels,
+    valeurs: valeurs
+  };
 }

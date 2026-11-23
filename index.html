@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Salaires des développeurs en 2023</title>
+    <title>Projet-R5.C.04</title>
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -12,10 +12,14 @@
     <script src="js/stats.js"></script>
     <script src="js/filtres.js"></script>
     <script src="js/graphiques.js"></script>
+    <script src="js/graphiques/experience.js"></script>
+    <script src="js/graphiques/etudes.js"></script>
+    <script src="js/graphiques/cloud.js"></script>
     <script src="js/main.js"></script>
   </head>
   <body>
     <main>
+      <!-- Graphique 1, revenu moyen selon l'expérience (code dans js/graphiques/experience.js) -->
       <section>
         <h2>Revenu moyen selon l'expérience</h2>
         <p class="description">Salaire annuel moyen selon le nombre d'années d'expérience professionnelle.</p>
@@ -33,6 +37,57 @@
 
         <div class="zone-graphique">
           <canvas id="chartExperience"></canvas>
+        </div>
+      </section>
+
+      <!-- Graphique 2, revenu moyen selon le niveau d'études (code dans js/graphiques/etudes.js) -->
+      <section>
+        <h2>Revenu moyen selon le niveau d'études</h2>
+        <p class="description">Salaire annuel moyen selon le plus haut diplôme obtenu.</p>
+
+        <div class="filtres">
+          <label for="continentEtudes">Continent</label>
+          <select id="continentEtudes">
+            <option value="WE">Europe</option>
+            <option value="NA">Amérique du Nord</option>
+          </select>
+
+          <label for="paysEtudes">Pays</label>
+          <select id="paysEtudes"></select>
+        </div>
+
+        <div class="zone-graphique">
+          <canvas id="chartEtudes"></canvas>
+        </div>
+      </section>
+
+      <!-- Graphique 3, revenu moyen selon les plateformes cloud (code dans js/graphiques/cloud.js) -->
+      <section>
+        <h2>Revenu moyen selon les plateformes cloud</h2>
+        <p class="description">Salaire annuel moyen des personnes qui ont travaillé avec chaque plateforme cloud. Les plateformes qui ont moins de 10 réponses ne sont pas affichées.</p>
+
+        <div class="filtres">
+          <div class="filtre">
+            <label for="experienceCloud">Expérience</label>
+            <select id="experienceCloud"></select>
+          </div>
+
+          <div class="filtre">
+            <label for="continentCloud">Continent</label>
+            <select id="continentCloud">
+              <option value="WE">Europe</option>
+              <option value="NA">Amérique du Nord</option>
+            </select>
+          </div>
+
+          <div class="filtre">
+            <label for="paysCloud">Pays</label>
+            <select id="paysCloud"></select>
+          </div>
+        </div>
+
+        <div class="zone-graphique zone-haute">
+          <canvas id="chartCloud"></canvas>
         </div>
       </section>
     </main>
