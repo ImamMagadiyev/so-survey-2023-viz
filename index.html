@@ -1,16 +1,40 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Salaires des développeurs en 2023</title>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
-    <title>Projet R5.C04</title>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-    <script src="script.js" defer></script>
+    <script src="js/nettoyage.js"></script>
+    <script src="js/stats.js"></script>
+    <script src="js/filtres.js"></script>
+    <script src="js/graphiques.js"></script>
+    <script src="js/main.js"></script>
   </head>
   <body>
-    <select id="country"></select>
-    <canvas id="chartExperience"></canvas>
+    <main>
+      <section>
+        <h2>Revenu moyen selon l'expérience</h2>
+        <p class="description">Salaire annuel moyen selon le nombre d'années d'expérience professionnelle.</p>
+
+        <div class="filtres">
+          <label for="continent">Continent</label>
+          <select id="continent">
+            <option value="WE">Europe</option>
+            <option value="NA">Amérique du Nord</option>
+          </select>
+
+          <label for="pays">Pays</label>
+          <select id="pays"></select>
+        </div>
+
+        <div class="zone-graphique">
+          <canvas id="chartExperience"></canvas>
+        </div>
+      </section>
+    </main>
   </body>
 </html>
