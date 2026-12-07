@@ -15,6 +15,11 @@ let SALAIRE_MAX = 1000000;
 // Les tranches d'expérience dans l'ordre où on veut les afficher
 let TRANCHES_EXP = ["0-2 ans", "3-5 ans", "6-10 ans", "11-15 ans", "16-20 ans", "21-30 ans", "31 ans et +"];
 
+let ORDRE_ANNEES = [];
+for (let i = 0; i <= 50; i++) {
+  ORDRE_ANNEES.push("" + i);
+}
+
 // Les niveaux d'études du plus bas au plus haut écrits exactement comme les données
 let ORDRE_ETUDES = [
   "Primary/elementary school",
@@ -104,8 +109,11 @@ function preparerDonnees(lignes) {
     let annees = getAnneesExp(lignes[i]);
     if (annees == null) {
       lignes[i].TrancheExp = null;
+      lignes[i].AnneesExp = null;
     } else {
       lignes[i].TrancheExp = getTrancheExp(annees);
+      // On écrit le nombre d'années comme un texte car decouper travaille sur des textes
+      lignes[i].AnneesExp = "" + annees;
     }
   }
 }

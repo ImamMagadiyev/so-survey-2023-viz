@@ -5,6 +5,9 @@
 // Le graphique du revenu selon l'expérience
 let chartExperience = null;
 
+// En affichage par année on cache les années qui ont moins de ce nombre de réponses
+let MINIMUM_PAR_ANNEE = 10;
+
 // Prépare le graphique 1 en créant le graphique et en remplissant la liste des pays
 // et met à jour le graphique quand on change de continent ou de pays
 function initialiserExperience() {
@@ -34,14 +37,28 @@ function initialiserExperience() {
   $("#pays").on("change", function () {
     afficherExperience();
   });
+
+  // Quand on change l'affichage par tranche ou par année on met a jour le graphique
+  $("#affichageExperience").on("change", function () {
+    afficherExperience();
+  });
 }
 
 // Calcule le revenu moyen par tranche d'expérience pour le graphique 1
 // avec le continent et le pays choisis puis met à jour le graphique
 function afficherExperience() {
   let lignes = getLignesChoisies("continent", "pays");
-  let resultat = calculerMoyennes(lignes, "TrancheExp");
-  resultat = trierSelonOrdre(resultat, TRANCHES_EXP);
+  let resultat = null;
+
+  if ($("#affichageExperience").val() == "tranche") {
+    resultat = calculerMoyennes(lignes, "TrancheExp");
+    resultat = trierSelonOrdre(resultat, TRANCHES_EXP);
+  } else {
+    // Année par année certaines années ont très peu de réponses donc on les enlève
+    resultat = calculerMoyennes(lignes, "AnneesExp");
+    resultat = enleverPetitsGroupes(resultat, MINIMUM_PAR_ANNEE);
+    resultat = trierSelonOrdre(resultat, ORDRE_ANNEES);
+  }
 
   majGraphique(chartExperience, resultat.labels, resultat.valeurs);
 }

@@ -80,3 +80,8 @@ select:focus {
 .zone-haute {
     height: 650px;
 }
+
+/* Un filtre plac seul sur une nouvelle ligne sous les autres */
+.ligne-filtre {
+    margin-top: 12px;
+}

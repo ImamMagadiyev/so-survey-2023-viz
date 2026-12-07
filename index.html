@@ -25,14 +25,21 @@
         <p class="description">Salaire annuel moyen selon le nombre d'années d'expérience professionnelle.</p>
 
         <div class="filtres">
-          <label for="continent">Continent</label>
+          <label for="continent">Continent :</label>
           <select id="continent">
             <option value="WE">Europe</option>
             <option value="NA">Amérique du Nord</option>
           </select>
 
-          <label for="pays">Pays</label>
+          <label for="pays">Pays :</label>
           <select id="pays"></select>
+          <div class="ligne-filtre">
+            <label for="affichageExperience">Affichage :</label>
+            <select id="affichageExperience">
+              <option value="tranche">Par tranche</option>
+              <option value="annee">Par année :</option>
+            </select>
+          </div>
         </div>
 
         <div class="zone-graphique">
