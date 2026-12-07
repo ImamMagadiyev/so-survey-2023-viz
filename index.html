@@ -15,6 +15,7 @@
     <script src="js/graphiques/experience.js"></script>
     <script src="js/graphiques/etudes.js"></script>
     <script src="js/graphiques/cloud.js"></script>
+    <script src="js/graphiques/frameworks.js"></script>
     <script src="js/main.js"></script>
   </head>
   <body>
@@ -95,6 +96,36 @@
 
         <div class="zone-graphique zone-haute">
           <canvas id="chartCloud"></canvas>
+        </div>
+      </section>
+
+      <!-- Graphique 4, revenu moyen selon les frameworks web utilisés) -->
+      <section>
+        <h2>Revenu moyen selon les framework webs</h2>
+        <p class="description">Salaire annuel moyen des personnes qui ont travaillé avec chaque framework. Les frameworks qui ont moins de 10 réponses ne sont pas affichées.</p>
+
+        <div class="filtres">
+          <div class="filtre">
+            <label for="experienceFramework">Expérience</label>
+            <select id="experienceFramework"></select>
+          </div>
+
+          <div class="filtre">
+            <label for="continentFramework">Continent</label>
+            <select id="continentFramework">
+              <option value="WE">Europe</option>
+              <option value="NA">Amérique du Nord</option>
+            </select>
+          </div>
+
+          <div class="filtre">
+            <label for="paysFramework">Pays</label>
+            <select id="paysFramework"></select>
+          </div>
+        </div>
+
+        <div class="zone-graphique zone-haute">
+          <canvas id="chartFramework"></canvas>
         </div>
       </section>
     </main>
