@@ -16,6 +16,7 @@
     <script src="js/graphiques/etudes.js"></script>
     <script src="js/graphiques/cloud.js"></script>
     <script src="js/graphiques/frameworks.js"></script>
+    <script src="js/graphiques/top5OS.js"></script>
     <script src="js/main.js"></script>
   </head>
   <body>
@@ -126,6 +127,40 @@
 
         <div class="zone-graphique zone-haute">
           <canvas id="chartFramework"></canvas>
+        </div>
+      </section>
+      <!-- =============================================================-->
+      <!-- Graphique 5, Top 5 des OS utilisé en fonction du métier  -->
+      <!-- =============================================================-->
+       <section>
+        <h2>Top 5 des Systèmes d'exploitation en fonction de leur métier</h2>
+        <p class="description">Nombre de professionnelle ayant utilisés ce Système d'exploitation, en fonction de leur métier. On peut aussi utiliser le top 5,6,7 ou 8</p>
+          <div class="filtres">
+            <div class="filtre">
+              <label for="continentOS">Continent</label>
+              <select id="continentOS">
+                <option value="WE">Europe</option>
+                <option value="NA">Amérique du Nord</option>
+              </select>
+            </div>
+
+            <div class="filtre">
+              <label for="DevType">Métier</label>
+              <select id="metierOS"></select>
+            </div>
+            
+            <div class="filtre">
+            <label for="TOP">TopN</label>
+            <select id="topOS">
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+            </select>
+          </div>
+        </div>
+        <div class="zone-graphique zone-haute">
+          <canvas id="chartTop5OS"></canvas>
         </div>
       </section>
     </main>

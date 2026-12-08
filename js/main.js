@@ -35,6 +35,7 @@ function chargerDonnees() {
       initialiserEtudes();
       initialiserCloud();
       initialiserFramework();
+      initialiserOS();
     });
 
     requeteWE.fail(function (http_error) {

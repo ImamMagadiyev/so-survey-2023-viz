@@ -124,3 +124,62 @@ function trierParValeur(resultat) {
     valeurs: valeurs
   };
 }
+
+//On va compter combien de personnes ont donné chaque réponse por 1 critère
+//Une personne peut avoir plusieurs réponses séparées par";"
+// Renvoie deux tableaux : labels (les réponses) et valeurs (le nombre de personnes)
+
+function compterNbOccurences(lignes,critere){
+  //lignes continient les reponses d'une personne
+  //critere content la colonne quon vise par ex OpSysProfessionaluse
+let labels = [];// contiendra les differentes valeurs que peuvent prd le critere
+let nombres = {};
+
+for (let i = 0; i<lignes.length; i++){
+  let valeur = lignes[i][critere]; // pour chaque personne ont recup sa valeur par ex pour les OS:Personne1=["Windows", "Ubuntu"]
+
+  //On ne considère pas les personnes qui n'ont pas répondu
+  if (valeur != null && valeur != "NA" && valeur !=""){
+    let cles = decouper(valeur)//decouper "Windows;Ubuntu" en ["Windows", "Ubuntu"].
+    for (let j =0;j< cles.length; j++){
+      let cle = cles[j];
+      //1er fois qu'on voit cette réponse: on la crée à 0
+      if (nombres[cle] == undefined) {
+        labels.push(cle);
+        nombres[cle] = 0;
+      }
+      nombres[cle] = nombres[cle] + 1;
+    }
+  }
+}
+
+//On met les nombres dans un tableau ds le même ordre que labels
+let valeurs = [];
+for (let i = 0;i < labels.length; i++){
+  valeurs.push(nombres[labels[i]]);
+}
+
+return {labels: labels
+  ,valeurs: valeurs
+};
+}
+
+// Garde seulement les n premiers labels et valeurs
+// À appeler après trierParValeur pour garder les n plus grands
+function garderTop(resultat, n) {
+  let labels = [];
+  let valeurs = [];
+
+  // On s'arrête à n, ou avant s'il y a moins de n éléments
+  let fin = Math.min(n, resultat.labels.length);
+
+  for (let i = 0; i < fin; i++) {
+    labels.push(resultat.labels[i]);
+    valeurs.push(resultat.valeurs[i]);
+  }
+
+  return {
+    labels: labels,
+    valeurs: valeurs
+  };
+}
