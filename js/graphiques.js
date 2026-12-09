@@ -1,3 +1,7 @@
+// Même police et même couleur de texte que le reste de la page pour tous les graphiques
+Chart.defaults.font.family = "Public Sans";
+Chart.defaults.color = "#5b6878";
+
 // Crée un graphique Chart.js vide dans le <canvas> qui a l'id idCanvas
 // Renvoie le graphique pour pouvoir le mettre à jour plus tard
 function creerGraphique(idCanvas, type, titre, couche) {
@@ -6,6 +10,12 @@ function creerGraphique(idCanvas, type, titre, couche) {
   let axe = "x";
   if (couche == true) {
     axe = "y";
+  }
+
+  // Les barres sont pleines, une courbe est remplie en vert très clair en dessous
+  let couleurFond = "#1f7a5c";
+  if (type == "line") {
+    couleurFond = "rgba(31, 122, 92, 0.12)";
   }
 
   let graphique = new Chart(canvas, {
@@ -17,14 +27,38 @@ function creerGraphique(idCanvas, type, titre, couche) {
           label: titre,
           data: [],
           borderColor: "#1f7a5c",
-          backgroundColor: "#1f7a5c",
-          borderWidth: 3
+          backgroundColor: couleurFond,
+          borderWidth: 3,
+          fill: true,
+          pointBackgroundColor: "#ffffff",
+          pointBorderWidth: 2,
+          pointRadius: 5,
+          borderRadius: 6,
+          maxBarThickness: 48
         }
       ]
     },
     options: {
       maintainAspectRatio: false,
-      indexAxis: axe
+      indexAxis: axe,
+      plugins: {
+        // Le titre de l'axe dit déjà ce qu'on mesure donc la légende ne sert à rien
+        legend: {
+          display: false
+        }
+      },
+      scales: {
+        x: {
+          grid: {
+            color: "#eef1f4"
+          }
+        },
+        y: {
+          grid: {
+            color: "#eef1f4"
+          }
+        }
+      }
     }
   });
 

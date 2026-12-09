@@ -33,20 +33,29 @@ h2 {
     color: #5b6878;
 }
 
-/* Les listes déroulantes et leurs étiquettes */
+/* Le bandeau gris qui regroupe tous les filtres d'un graphique */
 .filtres {
+    background-color: #f4f6f8;
+    border-radius: 12px;
+    padding: 16px 20px 4px 20px;
     margin-bottom: 24px;
 }
 
+/* Une étiquette et sa liste restent ensemble, côte à côte avec les autres filtres */
 .filtre {
     display: inline-block;
+    vertical-align: top;
+    margin-right: 24px;
     margin-bottom: 12px;
 }
 
+/* L'étiquette est écrite au-dessus de sa liste */
 label {
+    display: block;
     font-weight: 600;
-    font-size: 15px;
-    margin-right: 8px;
+    font-size: 13px;
+    color: #5b6878;
+    margin-bottom: 4px;
 }
 
 select {
@@ -55,7 +64,8 @@ select {
     color: #16243a;
     background-color: #ffffff;
     padding: 8px 12px;
-    margin-right: 28px;
+    min-width: 180px;
+    max-width: 300px;
     border: 1px solid #b8c3cf;
     border-radius: 6px;
     cursor: pointer;
@@ -79,9 +89,4 @@ select:focus {
 /* Les graphiques avec beaucoup de barres couchées ont besoin de plus de hauteur */
 .zone-haute {
     height: 650px;
-}
-
-/* Un filtre plac seul sur une nouvelle ligne sous les autres */
-.ligne-filtre {
-    margin-top: 12px;
 }

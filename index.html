@@ -26,16 +26,21 @@
         <p class="description">Salaire annuel moyen selon le nombre d'années d'expérience professionnelle.</p>
 
         <div class="filtres">
-          <label for="continent">Continent :</label>
-          <select id="continent">
-            <option value="WE">Europe</option>
-            <option value="NA">Amérique du Nord</option>
-          </select>
+          <div class="filtre">
+            <label for="continent">Continent</label>
+            <select id="continent">
+              <option value="WE">Europe</option>
+              <option value="NA">Amérique du Nord</option>
+            </select>
+          </div>
 
-          <label for="pays">Pays :</label>
-          <select id="pays"></select>
-          <div class="ligne-filtre">
-            <label for="affichageExperience">Affichage :</label>
+          <div class="filtre">
+            <label for="pays">Pays</label>
+            <select id="pays"></select>
+          </div>
+
+          <div class="filtre">
+            <label for="affichageExperience">Affichage</label>
             <select id="affichageExperience">
               <option value="tranche">Par tranche</option>
               <option value="annee">Par année</option>
@@ -54,14 +59,18 @@
         <p class="description">Salaire annuel moyen selon le plus haut diplôme obtenu.</p>
 
         <div class="filtres">
-          <label for="continentEtudes">Continent</label>
-          <select id="continentEtudes">
-            <option value="WE">Europe</option>
-            <option value="NA">Amérique du Nord</option>
-          </select>
+          <div class="filtre">
+            <label for="continentEtudes">Continent</label>
+            <select id="continentEtudes">
+              <option value="WE">Europe</option>
+              <option value="NA">Amérique du Nord</option>
+            </select>
+          </div>
 
-          <label for="paysEtudes">Pays</label>
-          <select id="paysEtudes"></select>
+          <div class="filtre">
+            <label for="paysEtudes">Pays</label>
+            <select id="paysEtudes"></select>
+          </div>
         </div>
 
         <div class="zone-graphique">
@@ -99,10 +108,10 @@
         </div>
       </section>
 
-      <!-- Graphique 4, revenu moyen selon les frameworks web utilisés) -->
+      <!-- Graphique 4, revenu moyen selon les frameworks web (code dans js/graphiques/frameworks.js) -->
       <section>
-        <h2>Revenu moyen selon les framework webs</h2>
-        <p class="description">Salaire annuel moyen des personnes qui ont travaillé avec chaque framework. Les frameworks qui ont moins de 10 réponses ne sont pas affichées.</p>
+        <h2>Revenu moyen selon les frameworks web</h2>
+        <p class="description">Salaire annuel moyen des personnes qui ont travaillé avec chaque framework. Les frameworks qui ont moins de 10 réponses ne sont pas affichés.</p>
 
         <div class="filtres">
           <div class="filtre">
