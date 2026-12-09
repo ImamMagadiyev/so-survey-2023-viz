@@ -62,3 +62,9 @@ function getLignesChoisies(idContinent, idPays) {
   let pays = $("#" + idPays).val();
   return filtrer(donnees[continent], "Country", pays);
 }
+
+// Remplit la liste des métiers avec les métiers du continent choisi
+function remplirMetiers(idContinent, idMetier) {
+  let continent = $("#" + idContinent).val();
+  remplirSelect(idMetier, getValeurs(donnees[continent], "DevType"));
+}
