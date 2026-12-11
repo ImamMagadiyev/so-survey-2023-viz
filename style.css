@@ -1,0 +1,107 @@
+/* Page entière */
+body {
+    margin: 0;
+    font-family: "Public Sans", Arial, sans-serif;
+    background-color: #f4f6f8;
+    color: #16243a;
+    line-height: 1.5;
+}
+
+/* Zone qui contient tous les graphiques, centrée dans la page */
+main {
+    max-width: 1000px;
+    margin: 32px auto;
+    padding: 0 24px;
+}
+
+/* Une carte blanche par graphique */
+section {
+    background-color: #ffffff;
+    border: 1px solid #dce2e8;
+    border-radius: 30px;
+    padding: 32px;
+    margin-bottom: 32px;
+}
+
+/* Le numéro du graphique écrit en petit et en vert au dessus du titre */
+.numero {
+    margin: 0 0 6px 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1f7a5c;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+h2 {
+    margin: 0 0 8px 0;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+/* Une ligne de texte trop longue se lit mal, on limite sa largeur */
+.description {
+    max-width: 720px;
+    margin: 0 0 24px 0;
+    font-size: 15px;
+    color: #5b6878;
+}
+
+/* Le bandeau gris qui regroupe tous les filtres d'un graphique */
+.filtres {
+    background-color: #f4f6f8;
+    border-radius: 12px;
+    padding: 16px 20px 4px 20px;
+    margin-bottom: 24px;
+}
+
+/* Une étiquette et sa liste restent ensemble, côte à côte avec les autres filtres */
+.filtre {
+    display: inline-block;
+    vertical-align: top;
+    margin-right: 24px;
+    margin-bottom: 12px;
+}
+
+/* L'étiquette est écrite au-dessus de sa liste */
+label {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    color: #5b6878;
+    margin-bottom: 4px;
+}
+
+select {
+    font-family: inherit;
+    font-size: 15px;
+    color: #16243a;
+    background-color: #ffffff;
+    padding: 8px 12px;
+    min-width: 180px;
+    max-width: 300px;
+    border: 1px solid #b8c3cf;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+select:hover {
+    border-color: #1f7a5c;
+}
+
+select:focus {
+    outline: 2px solid #1f7a5c;
+    outline-offset: 2px;
+}
+
+/* La zone du graphique, Chart.js prend toute sa largeur et sa hauteur */
+.zone-graphique {
+    position: relative;
+    height: 400px;
+}
+
+/* Les graphiques avec beaucoup de barres couchées ont besoin de plus de hauteur */
+.zone-haute {
+    height: 650px;
+}
