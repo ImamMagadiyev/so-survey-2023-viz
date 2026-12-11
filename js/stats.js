@@ -1,6 +1,22 @@
-// Calcule le salaire moyen en euros pour chaque valeur d'un critère
-// Renvoie deux tableaux labels les valeurs du critère et valeurs les salaires moyens
-// valeurs[0] est le salaire moyen pour labels[0]
+/* ----------------------------------------------------------------
+ * CALCULS STATISTIQUES
+ *
+ * Ces fonctions produisent et transforment des résultats de la forme
+ * { labels, valeurs } où valeurs[i] correspond toujours à labels[i].
+ * Aucune ne modifie l'objet reçu, chacune renvoie un nouvel objet,
+ * ce qui permet de les enchaîner sans risque.
+ * ---------------------------------------------------------------- */
+
+/* ----------------------------------------------------------------
+ * Calcule le salaire moyen en euros pour chaque réponse d'un critère.
+ *
+ * Seules les personnes qui ont à la fois un salaire valide et une
+ * réponse au critère sont comptées. Une personne qui a donné plusieurs
+ * réponses compte dans chacune d'elles.
+ * Renvoie labels, valeurs qui contient les moyennes arrondies à l'euro
+ * et effectifs qui contient le nombre de personnes derrière chaque
+ * moyenne. Les réponses sont dans l'ordre où elles ont été rencontrées.
+ * ---------------------------------------------------------------- */
 function calculerMoyennes(lignes, critere) {
   let labels = [];
   let sommes = {};
@@ -10,15 +26,14 @@ function calculerMoyennes(lignes, critere) {
     let salaire = lignes[i].SalaireEuros;
     let valeur = lignes[i][critere];
 
-    // On ne garde que les personnes qui ont un salaire et une réponse pour le critère
+    // null vient de preparerDonnees, "NA" et "" sont les absences de réponse du sondage
     if (salaire != null && valeur != null && valeur != "NA" && valeur != "") {
-      // Une personne peut avoir plusieurs réponses
       let cles = decouper(valeur);
 
       for (let j = 0; j < cles.length; j++) {
         let cle = cles[j];
 
-        // Si c'est la première fois qu'on voit cette valeur on l'ajoute aux labels
+        // Première rencontre de cette réponse, on lui crée un compteur à zéro
         if (sommes[cle] == undefined) {
           labels.push(cle);
           sommes[cle] = 0;
@@ -31,12 +46,12 @@ function calculerMoyennes(lignes, critere) {
     }
   }
 
-  // La moyenne c'est la somme des salaires divisée par le nombre de personnes
   let valeurs = [];
   for (let i = 0; i < labels.length; i++) {
     valeurs.push(Math.round(sommes[labels[i]] / nombres[labels[i]]));
   }
 
+  // Les effectifs permettent ensuite d'écarter les moyennes calculées sur trop peu de personnes
   let effectifs = [];
   for (let i = 0; i < labels.length; i++) {
     effectifs.push(nombres[labels[i]]);
@@ -49,7 +64,14 @@ function calculerMoyennes(lignes, critere) {
   };
 }
 
-// Remet les labels et leurs valeurs dans l'ordre du tableau "ordre"
+/* ----------------------------------------------------------------
+ * Range un résultat selon un ordre fixé à l'avance.
+ *
+ * Utile quand l'ordre a un sens, comme pour les tranches d'expérience
+ * ou les niveaux d'études. Un label absent du tableau ordre disparaît
+ * du résultat, et une valeur de ordre absente des données est ignorée.
+ * Les effectifs ne sont pas conservés.
+ * ---------------------------------------------------------------- */
 function trierSelonOrdre(resultat, ordre) {
   let labels = [];
   let valeurs = [];
@@ -66,7 +88,14 @@ function trierSelonOrdre(resultat, ordre) {
   return { labels: labels, valeurs: valeurs };
 }
 
-// Enleve les groupes qui ont moins de réponses que le minimum
+/* ----------------------------------------------------------------
+ * Retire les réponses données par trop peu de personnes.
+ *
+ * Une moyenne calculée sur deux ou trois salaires n'est pas fiable et
+ * fausse la lecture du graphique. On garde seulement les groupes dont
+ * l'effectif atteint le minimum.
+ * À appeler avant les tris, qui ne conservent pas les effectifs.
+ * ---------------------------------------------------------------- */
 function enleverPetitsGroupes(resultat, minimum) {
   let labels = [];
   let valeurs = [];
@@ -87,13 +116,18 @@ function enleverPetitsGroupes(resultat, minimum) {
   };
 }
 
-// Range les labels et leur valeurs de plus grand au plus petit
-// A chaque tour on cherche la plus grande valeur qui reste et on la met a sa place
+/* ----------------------------------------------------------------
+ * Trie un résultat de la plus grande valeur à la plus petite.
+ *
+ * C'est un tri par sélection. À chaque tour on cherche la plus grande
+ * valeur restante et on l'échange avec celle de la position courante.
+ * Le label est échangé en même temps pour que chaque valeur garde le sien.
+ * Le tri se fait sur une copie, le résultat reçu n'est pas modifié.
+ * ---------------------------------------------------------------- */
 function trierParValeur(resultat) {
   let labels = [];
   let valeurs = [];
 
-  // on fait une copie pour ne pas modifier les tableaux de depart
   for (let i = 0; i < resultat.labels.length; i++) {
     labels.push(resultat.labels[i]);
     valeurs.push(resultat.valeurs[i]);
@@ -108,12 +142,10 @@ function trierParValeur(resultat) {
       }
     }
 
-    // on echange la valeur a la place i avec la plus grande trouvee
     let valeurTemp = valeurs[i];
     valeurs[i] = valeurs[indiceMax];
     valeurs[indiceMax] = valeurTemp;
 
-    // Et on echange les labels de la meme facon pour qu'ils restent ensemble
     let labelTemp = labels[i];
     labels[i] = labels[indiceMax];
     labels[indiceMax] = labelTemp;
@@ -125,25 +157,28 @@ function trierParValeur(resultat) {
   };
 }
 
-//On va compter combien de personnes ont donné chaque réponse por 1 critère
-//Une personne peut avoir plusieurs réponses séparées par";"
-// Renvoie deux tableaux : labels (les réponses) et valeurs (le nombre de personnes)
-
+/* ----------------------------------------------------------------
+ * Compte combien de personnes ont donné chaque réponse d'un critère.
+ *
+ * Fonctionne comme calculerMoyennes mais compte au lieu de faire une
+ * moyenne, et n'a donc pas besoin du salaire. Une personne qui a cité
+ * plusieurs réponses est comptée une fois pour chacune.
+ * Renvoie labels et valeurs, les valeurs étant des nombres de personnes.
+ * ---------------------------------------------------------------- */
 function compterNbOccurences(lignes,critere){
-  //lignes continient les reponses d'une personne
-  //critere content la colonne quon vise par ex OpSysProfessionaluse
-let labels = [];// contiendra les differentes valeurs que peuvent prd le critere
+let labels = [];
 let nombres = {};
 
 for (let i = 0; i<lignes.length; i++){
-  let valeur = lignes[i][critere]; // pour chaque personne ont recup sa valeur par ex pour les OS:Personne1=["Windows", "Ubuntu"]
+  let valeur = lignes[i][critere];
 
-  //On ne considère pas les personnes qui n'ont pas répondu
+  // Les personnes qui n'ont pas répondu au critère sont ignorées
   if (valeur != null && valeur != "NA" && valeur !=""){
-    let cles = decouper(valeur)//decouper "Windows;Ubuntu" en ["Windows", "Ubuntu"].
+    let cles = decouper(valeur)
     for (let j =0;j< cles.length; j++){
       let cle = cles[j];
-      //1er fois qu'on voit cette réponse: on la crée à 0
+
+      // Première rencontre de cette réponse, on lui crée un compteur à zéro
       if (nombres[cle] == undefined) {
         labels.push(cle);
         nombres[cle] = 0;
@@ -153,7 +188,6 @@ for (let i = 0; i<lignes.length; i++){
   }
 }
 
-//On met les nombres dans un tableau ds le même ordre que labels
 let valeurs = [];
 for (let i = 0;i < labels.length; i++){
   valeurs.push(nombres[labels[i]]);
@@ -164,13 +198,16 @@ return {labels: labels
 };
 }
 
-// Garde seulement les n premiers labels et valeurs
-// À appeler après trierParValeur pour garder les n plus grands
+/* ----------------------------------------------------------------
+ * Garde seulement les n premiers éléments d'un résultat.
+ *
+ * Appelée après trierParValeur, elle donne le top n. Si le résultat
+ * contient moins de n éléments, il est renvoyé en entier.
+ * ---------------------------------------------------------------- */
 function garderTop(resultat, n) {
   let labels = [];
   let valeurs = [];
 
-  // On s'arrête à n, ou avant s'il y a moins de n éléments
   let fin = Math.min(n, resultat.labels.length);
 
   for (let i = 0; i < fin; i++) {
@@ -182,4 +219,29 @@ function garderTop(resultat, n) {
     labels: labels,
     valeurs: valeurs
   };
+}
+
+/* ----------------------------------------------------------------
+ * Ajoute à chaque label son nombre de personnes et sa part en pourcentage.
+ *
+ * Le texte obtenu contient le nom, le nombre puis le pourcentage entre
+ * parenthèses. Il s'affiche dans la légende et dans l'infobulle.
+ * Le pourcentage est la part dans le total affiché et non dans l'ensemble
+ * des répondants, car une personne peut citer plusieurs réponses.
+ * Chaque pourcentage étant arrondi, leur somme peut faire 99 ou 101.
+ * Renvoie seulement le tableau des nouveaux labels.
+ * ---------------------------------------------------------------- */
+function ajouterValeursAuxLabels(resultat) {
+  let total = 0;
+  for (let i = 0; i < resultat.valeurs.length; i++) {
+    total = total + resultat.valeurs[i];
+  }
+
+  let labels = [];
+  for (let i = 0; i < resultat.labels.length; i++) {
+    let pourcentage = Math.round(resultat.valeurs[i] * 100 / total);
+    labels.push(resultat.labels[i] + " : " + resultat.valeurs[i] + " (" + pourcentage + " %)");
+  }
+
+  return labels;
 }

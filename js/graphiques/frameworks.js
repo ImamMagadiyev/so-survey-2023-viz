@@ -1,53 +1,63 @@
-// =======================================================
-// Graphique 4, revenu moyen selon les frameworks web 
-// =======================================================
+/* ----------------------------------------------------------------
+ * GRAPHIQUE 4
+ * Revenu moyen selon les frameworks web
+ *
+ * Barres horizontales triées du revenu le plus élevé au plus bas,
+ * filtrables par nombre d'années d'expérience, continent et pays.
+ * Une personne qui a utilisé plusieurs frameworks compte pour chacun.
+ * ---------------------------------------------------------------- */
 
-// Le graphique du revenu selon les framework
+// Le graphique est créé une seule fois puis mis à jour à chaque changement de filtre
 let chartFramework = null;
 
-// on affiche que les framework qui ont au moins ce nombre de reponses
+// Un framework cité par moins de personnes que ce minimum n'est pas affiché
+// car sa moyenne ne serait pas représentative
 let MINIMUM_FRAMEWORK = 10;
 
-//Calculer et afficher via la visualisation de votre choix le revenu moyen d’un
-//professionnel en fonction des frameworks de développement web avec lesquels
-//il a travaillé. L’utilisateur pourra filtrer les données en sélectionnant un nombre
-//d’années d’expérience particulier, un continent et un pays.
-
+/* ----------------------------------------------------------------
+ * Crée le graphique 4, remplit les listes d'expérience et de pays
+ * et branche les filtres.
+ *
+ * Appelée une seule fois par chargerDonnees quand les données sont prêtes.
+ * ---------------------------------------------------------------- */
 function initialiserFramework() {
   chartFramework = creerGraphique("chartFramework", "bar", "Revenu moyen annuel (€)", true);
   ajouterTitresAxes(chartFramework, "Revenu moyen annuel en euros", "Frameworks web");
 
-  // Les barres sont couchées donc les euros sont sur l'axe horizontal
+  // Les barres sont couchées, les euros sont donc sur l'axe horizontal
   chartFramework.options.scales.x.ticks.callback = function (valeur) {
     return valeur + " €";
   };
 
-  remplirSelect("experienceFramework", TRANCHES_EXP);
+  remplirSelect("experienceFramework", ORDRE_ANNEES);
   remplirPaysDuContinent("continentFramework", "paysFramework");
   afficherFramework();
 
-  // quand on change l'experience on met a jour le graphique
   $("#experienceFramework").on("change", function () {
     afficherFramework();
   });
 
-  // quand on change de continent on recharge la liste des pays puis le graphique
+  // Un nouveau continent change la liste des pays, on la recharge avant le graphique
   $("#continentFramework").on("change", function () {
     remplirPaysDuContinent("continentFramework", "paysFramework");
     afficherFramework();
   });
 
-  // quand on change de pays on met a jour le graphique
   $("#paysFramework").on("change", function () {
     afficherFramework();
   });
 }
 
-// calcule le revenu moyen par framework web pour le graphique 4
-// avec l'experience le continent et le pays choisis puis met a jour le graphique
+/* ----------------------------------------------------------------
+ * Recalcule le revenu moyen par framework web selon l'expérience,
+ * le continent et le pays choisis, puis met à jour les barres.
+ *
+ * Les petits groupes sont retirés avant le tri, qui ne conserve pas
+ * les effectifs.
+ * ---------------------------------------------------------------- */
 function afficherFramework() {
   let lignes = getLignesChoisies("continentFramework", "paysFramework");
-  lignes = filtrer(lignes, "TrancheExp", $("#experienceFramework").val());
+  lignes = filtrer(lignes, "AnneesExp", $("#experienceFramework").val());
 
   let resultat = calculerMoyennes(lignes, "WebframeHaveWorkedWith");
   resultat = enleverPetitsGroupes(resultat, MINIMUM_FRAMEWORK);

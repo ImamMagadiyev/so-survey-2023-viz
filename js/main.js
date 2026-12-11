@@ -1,17 +1,27 @@
-// ============================
-// Chargement des données     
-// ============================
+/* ----------------------------------------------------------------
+ * CHARGEMENT DES DONNÉES ET DÉMARRAGE
+ *
+ * Charge les deux fichiers du sondage puis lance la création de
+ * chacun des six graphiques.
+ * ---------------------------------------------------------------- */
 
-// Les données du sondage avec donnees.NA pour l'Amérique du Nord et donnees.WE pour l'Europe
+// Les réponses du sondage rangées par continent
+// donnees.NA contient l'Amérique du Nord et donnees.WE l'Europe de l'Ouest
+// NA et WE sont aussi les valeurs des listes déroulantes de continent
 let donnees = {};
 
-// Quand la page est prête on lance le chargement des données
+// On attend que la page soit construite, sinon les canvas et les listes n'existent pas encore
 $(document).ready(function () {
   chargerDonnees();
 });
 
-// Charge les deux fichiers JSON l'un après l'autre (Amérique du Nord puis Europe)
-// Quand tout est chargé on prépare les données et on affiche les graphiques
+/* ----------------------------------------------------------------
+ * Charge le fichier de l'Amérique du Nord puis celui de l'Europe.
+ *
+ * La seconde requête part seulement quand la première a réussi, ce qui
+ * garantit que les deux continents sont prêts au moment de créer les
+ * graphiques. Chaque fichier est préparé une seule fois, dès son arrivée.
+ * ---------------------------------------------------------------- */
 function chargerDonnees() {
   let requeteNA = $.ajax({
     type: "GET",
@@ -49,11 +59,15 @@ function chargerDonnees() {
   });
 }
 
-// Affiche un message si un fichier JSON n'a pas pu être chargé
+/* ----------------------------------------------------------------
+ * Prévient l'utilisateur quand un fichier de données n'a pas pu être chargé.
+ *
+ * Affiche le code HTTP et le message du serveur, par exemple une
+ * erreur 404 si le dossier data manque sur le serveur.
+ * ---------------------------------------------------------------- */
 function afficherErreur(http_error) {
   let server_msg = http_error.responseText;
   let code = http_error.status;
   let code_label = http_error.statusText;
   alert("Erreur " + code + " (" + code_label + ") : " + server_msg);
 }
-

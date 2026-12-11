@@ -7,10 +7,11 @@ body {
     line-height: 1.5;
 }
 
-/* Zone qui contient tous les graphiques, collée à gauche de la page */
+/* Zone qui contient tous les graphiques, centrée dans la page */
 main {
     max-width: 1000px;
-    margin: 32px 0 32px 24px;
+    margin: 32px auto;
+    padding: 0 24px;
 }
 
 /* Une carte blanche par graphique */
@@ -22,14 +23,28 @@ section {
     margin-bottom: 32px;
 }
 
-h2 {
-    margin: 0 0 4px 0;
-    font-size: 24px;
-    font-weight: 800;
+/* Le numéro du graphique écrit en petit et en vert au dessus du titre */
+.numero {
+    margin: 0 0 6px 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1f7a5c;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
+h2 {
+    margin: 0 0 8px 0;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+/* Une ligne de texte trop longue se lit mal, on limite sa largeur */
 .description {
+    max-width: 720px;
     margin: 0 0 24px 0;
+    font-size: 15px;
     color: #5b6878;
 }
 

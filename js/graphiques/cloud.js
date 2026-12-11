@@ -1,51 +1,63 @@
-// =======================================================
-// Graphique 3, revenu moyen selon les plateformes cloud
-// =======================================================
+/* ----------------------------------------------------------------
+ * GRAPHIQUE 3
+ * Revenu moyen selon les plateformes cloud
+ *
+ * Barres horizontales triées du revenu le plus élevé au plus bas,
+ * filtrables par nombre d'années d'expérience, continent et pays.
+ * Une personne qui a utilisé plusieurs plateformes compte pour chacune.
+ * ---------------------------------------------------------------- */
 
-// Le graphique du revenu selon les plateformes cloud
+// Le graphique est créé une seule fois puis mis à jour à chaque changement de filtre
 let chartCloud = null;
 
-// on affiche que les plateformes qui ont au moins ce nombre de reponses
+// Une plateforme citée par moins de personnes que ce minimum n'est pas affichée
+// car sa moyenne ne serait pas représentative
 let MINIMUM_REPONSES = 10;
 
-// Prepare le graphique 3 en creant le graphique en barres couchees
-// et en remplissant les listes d'experience et de pays
-// puis met a jour le graphique quand on change un des trois filtres
+/* ----------------------------------------------------------------
+ * Crée le graphique 3, remplit les listes d'expérience et de pays
+ * et branche les filtres.
+ *
+ * Appelée une seule fois par chargerDonnees quand les données sont prêtes.
+ * ---------------------------------------------------------------- */
 function initialiserCloud() {
   chartCloud = creerGraphique("chartCloud", "bar", "Revenu moyen annuel (€)", true);
   ajouterTitresAxes(chartCloud, "Revenu moyen annuel en euros", "Plateforme cloud");
 
-  // Les barres sont couchées donc les euros sont sur l'axe horizontal
+  // Les barres sont couchées, les euros sont donc sur l'axe horizontal
   chartCloud.options.scales.x.ticks.callback = function (valeur) {
     return valeur + " €";
   };
 
-  remplirSelect("experienceCloud", TRANCHES_EXP);
+  remplirSelect("experienceCloud", ORDRE_ANNEES);
   remplirPaysDuContinent("continentCloud", "paysCloud");
   afficherCloud();
 
-  // quand on change l'experience on met a jour le graphique
   $("#experienceCloud").on("change", function () {
     afficherCloud();
   });
 
-  // quand on change de continent on recharge la liste des pays puis le graphique
+  // Un nouveau continent change la liste des pays, on la recharge avant le graphique
   $("#continentCloud").on("change", function () {
     remplirPaysDuContinent("continentCloud", "paysCloud");
     afficherCloud();
   });
 
-  // quand on change de pays on met a jour le graphique
   $("#paysCloud").on("change", function () {
     afficherCloud();
   });
 }
 
-// calcule le revenu moyen par plateforme cloud pour le graphique 3
-// avec l'experience le continent et le pays choisis puis met a jour le graphique
+/* ----------------------------------------------------------------
+ * Recalcule le revenu moyen par plateforme cloud selon l'expérience,
+ * le continent et le pays choisis, puis met à jour les barres.
+ *
+ * Les petits groupes sont retirés avant le tri, qui ne conserve pas
+ * les effectifs.
+ * ---------------------------------------------------------------- */
 function afficherCloud() {
   let lignes = getLignesChoisies("continentCloud", "paysCloud");
-  lignes = filtrer(lignes, "TrancheExp", $("#experienceCloud").val());
+  lignes = filtrer(lignes, "AnneesExp", $("#experienceCloud").val());
 
   let resultat = calculerMoyennes(lignes, "PlatformHaveWorkedWith");
   resultat = enleverPetitsGroupes(resultat, MINIMUM_REPONSES);
